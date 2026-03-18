@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fee Details - Rahate Sir Coaching Classes</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #28a745;
+      color: #fff;
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .hero {
+      margin-top: 80px;
+      min-height: 220px;
+      background: #28a745;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .board-card {
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .board-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .board-header {
+      padding: 22px 20px;
+      color: white;
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .state-header {
+      background: linear-gradient(135deg, #1e88e5, #42a5f5);
+    }
+
+    .cbse-header {
+      background: linear-gradient(135deg, #8e24aa, #ba68c8);
+    }
+
+    .cisce-header {
+      background: linear-gradient(135deg, #ef6c00, #ff9800);
+    }
+
+    .board-content {
+      display: none;
+      padding: 20px;
+      background: #fafafa;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .fee-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      transition: 0.4s;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .fee-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .c7 {
+      background: linear-gradient(135deg, #e3f9ff, #ffffff);
+    }
+
+    .c8 {
+      background: linear-gradient(135deg, #fff4e6, #ffffff);
+    }
+
+    .c9 {
+      background: linear-gradient(135deg, #f7eaff, #ffffff);
+    }
+
+    .c10 {
+      background: linear-gradient(135deg, #ffe9c8, #ffffff);
+      border: 3px solid #ff9800;
+    }
+
+    .c11 {
+      background: linear-gradient(135deg, #e8ffe6, #ffffff);
+    }
+
+    .c12 {
+      background: linear-gradient(135deg, #ffdcdc, #ffffff);
+      border: 3px solid #ff5722;
+    }
+
+    .fee-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 12px;
+    }
+
+    .fee-card p {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .details {
+      margin-top: 18px;
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      font-size: 18px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sub-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    ul {
+      margin-left: 25px;
+      margin-top: 8px;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon {
+      font-size: 22px;
+    }
+
+    .expanded {
+      position: relative;
+      z-index: 5;
+      transform: scale(1.01);
+    }
+
+    .board-open .board-content {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .board-header {
+        font-size: 24px;
+      }
+
+      .fee-title {
+        font-size: 24px;
+      }
+
+      .fee-card p,
+      .details,
+      ul li {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="logo">RAHATE SIR COACHING CLASSES</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Fee Details</h1>
+  </section>
+
+  <main class="main-container">
+    <section class="board-grid">
+
+      <!-- STATE -->
+      <div class="board-card" id="board-state">
+        <div class="board-header state-header" onclick="toggleBoard('board-state')">STATE</div>
+        <div class="board-content">
+          <div class="class-grid">
+            <div class="fee-card c7" onclick="toggleDetails(event, this, 'state-c7d')">
+              <h2 class="fee-title">Class VII</h2>
+              <p>Total Fees: ₹8,000 (math+sci+grammar)</p>
+              <div class="details" id="state-c7d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹4000</li>
+                  <li><span class="icon">🔬</span>Science – ₹4000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c8" onclick="toggleDetails(event, this, 'state-c8d')">
+              <h2 class="fee-title">Class VIII</h2>
+              <p>Total Fees: ₹10,000 (math+sci+grammar)</p>
+              <div class="details" id="state-c8d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹5000</li>
+                  <li><span class="icon">🔬</span>Science – ₹5000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c9" onclick="toggleDetails(event, this, 'state-c9d')">
+              <h2 class="fee-title">Class IX</h2>
+              <p>Total Fees: ₹12,000 (math+sci+grammar)</p>
+              <div class="details" id="state-c9d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹6000</li>
+                  <li><span class="icon">🔬</span>Science – ₹6000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c10" onclick="toggleDetails(event, this, 'state-c10d')">
+              <h2 class="fee-title">Class X</h2>
+              <p>Total Fees: ₹14,000 (math+sci+grammar)</p>
+              <div class="details" id="state-c10d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹7000</li>
+                  <li><span class="icon">🔬</span>Science – ₹7000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c11" onclick="toggleDetails(event, this, 'state-c11d')">
+              <h2 class="fee-title">Class XI</h2>
+              <p>Total Fees: ₹00,000</p>
+              <div class="details" id="state-c11d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹0000</li>
+                  <li><span class="icon">🔬</span>Science – ₹0000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹0000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c12" onclick="toggleDetails(event, this, 'state-c12d')">
+              <h2 class="fee-title">Class XII</h2>
+              <p>Total Fees: ₹25,000 (math+phy+chem)</p>
+              <div class="details" id="state-c12d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹10000</li>
+                  <li><span class="icon">🔬</span>Physics – ₹9000</li>
+                  <li><span class="icon">📚</span>Chemistry – ₹9000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CBSE -->
+      <div class="board-card" id="board-cbse">
+        <div class="board-header cbse-header" onclick="toggleBoard('board-cbse')">CBSE</div>
+        <div class="board-content">
+          <div class="class-grid">
+            <div class="fee-card c7" onclick="toggleDetails(event, this, 'cbse-c7d')">
+              <h2 class="fee-title">Class VII</h2>
+              <p>Total Fees: ₹8,000 (math+sci+grammar)</p>
+              <div class="details" id="cbse-c7d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹4000</li>
+                  <li><span class="icon">🔬</span>Science – ₹4000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c8" onclick="toggleDetails(event, this, 'cbse-c8d')">
+              <h2 class="fee-title">Class VIII</h2>
+              <p>Total Fees: ₹10,000 (math+sci+grammar)</p>
+              <div class="details" id="cbse-c8d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹5000</li>
+                  <li><span class="icon">🔬</span>Science – ₹5000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c9" onclick="toggleDetails(event, this, 'cbse-c9d')">
+              <h2 class="fee-title">Class IX</h2>
+              <p>Total Fees: ₹12,000 (math+sci+grammar)</p>
+              <div class="details" id="cbse-c9d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹6000</li>
+                  <li><span class="icon">🔬</span>Science – ₹6000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c10" onclick="toggleDetails(event, this, 'cbse-c10d')">
+              <h2 class="fee-title">Class X</h2>
+              <p>Total Fees: ₹14,000 (math+sci+grammar)</p>
+              <div class="details" id="cbse-c10d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹7000</li>
+                  <li><span class="icon">🔬</span>Science – ₹7000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c11" onclick="toggleDetails(event, this, 'cbse-c11d')">
+              <h2 class="fee-title">Class XI</h2>
+              <p>Total Fees: ₹00,000</p>
+              <div class="details" id="cbse-c11d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹0000</li>
+                  <li><span class="icon">🔬</span>Science – ₹0000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹0000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c12" onclick="toggleDetails(event, this, 'cbse-c12d')">
+              <h2 class="fee-title">Class XII</h2>
+              <p>Total Fees: ₹25,000 (math+phy+chem)</p>
+              <div class="details" id="cbse-c12d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹10000</li>
+                  <li><span class="icon">🔬</span>Physics – ₹9000</li>
+                  <li><span class="icon">📚</span>Chemistry – ₹9000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CISCE -->
+      <div class="board-card" id="board-cisce">
+        <div class="board-header cisce-header" onclick="toggleBoard('board-cisce')">CISCE</div>
+        <div class="board-content">
+          <div class="class-grid">
+            <div class="fee-card c7" onclick="toggleDetails(event, this, 'cisce-c7d')">
+              <h2 class="fee-title">Class VII</h2>
+              <p>Total Fees: ₹8,000 (math+sci+grammar)</p>
+              <div class="details" id="cisce-c7d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹4000</li>
+                  <li><span class="icon">🔬</span>Science – ₹4000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c8" onclick="toggleDetails(event, this, 'cisce-c8d')">
+              <h2 class="fee-title">Class VIII</h2>
+              <p>Total Fees: ₹10,000 (math+sci+grammar)</p>
+              <div class="details" id="cisce-c8d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹5000</li>
+                  <li><span class="icon">🔬</span>Science – ₹5000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c9" onclick="toggleDetails(event, this, 'cisce-c9d')">
+              <h2 class="fee-title">Class IX</h2>
+              <p>Total Fees: ₹14,000 (math+sci+grammar)</p>
+              <div class="details" id="cisce-c9d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹7000</li>
+                  <li><span class="icon">🔬</span>Science – ₹7000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c10" onclick="toggleDetails(event, this, 'cisce-c10d')">
+              <h2 class="fee-title">Class X</h2>
+              <p>Total Fees: ₹14,000 (math+sci+grammar)</p>
+              <div class="details" id="cisce-c10d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹7000</li>
+                  <li><span class="icon">🔬</span>Science – ₹7000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹2000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c11" onclick="toggleDetails(event, this, 'cisce-c11d')">
+              <h2 class="fee-title">Class XI</h2>
+              <p>Total Fees: ₹00,000</p>
+              <div class="details" id="cisce-c11d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹0000</li>
+                  <li><span class="icon">🔬</span>Science – ₹0000</li>
+                  <li><span class="icon">📚</span>English Grammar – ₹0000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="fee-card c12" onclick="toggleDetails(event, this, 'cisce-c12d')">
+              <h2 class="fee-title">Class XII</h2>
+              <p>Total Fees: ₹25,000 (math+phy+chem)</p>
+              <div class="details" id="cisce-c12d">
+                <p class="sub-title">Subject-wise Fees:</p>
+                <ul>
+                  <li><span class="icon">📘</span>Mathematics – ₹10000</li>
+                  <li><span class="icon">🔬</span>Physics – ₹9000</li>
+                  <li><span class="icon">📚</span>Chemistry – ₹9000</li>
+                </ul>
+                <ul>
+                  <li><span class="icon">👨‍🏫</span>Experienced Teaching Faculty</li>
+                  <li><span class="icon">👥</span>Small Batches</li>
+                  <li><span class="icon">🎯</span>Individual Attention</li>
+                  <li><span class="icon">📝</span>Chapter-wise Tests</li>
+                  <li><span class="icon">🏆</span><b>Test Series Included</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    function toggleBoard(boardId) {
+      const allBoards = document.querySelectorAll(".board-card");
+      const targetBoard = document.getElementById(boardId);
+
+      allBoards.forEach(board => {
+        if (board !== targetBoard) {
+          board.classList.remove("board-open");
+          board.querySelectorAll(".details").forEach(d => d.style.display = "none");
+          board.querySelectorAll(".fee-card").forEach(c => c.classList.remove("expanded"));
+        }
+      });
+
+      targetBoard.classList.toggle("board-open");
+
+      if (targetBoard.classList.contains("board-open")) {
+        targetBoard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function toggleDetails(event, card, id) {
+      event.stopPropagation();
+
+      const section = document.getElementById(id);
+      const boardContent = card.closest(".board-content");
+      const isOpen = section.style.display === "block";
+
+      boardContent.querySelectorAll(".details").forEach(d => d.style.display = "none");
+      boardContent.querySelectorAll(".fee-card").forEach(c => c.classList.remove("expanded"));
+
+      if (!isOpen) {
+        section.style.display = "block";
+        card.classList.add("expanded");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  </script>
+</body>
+</html>
